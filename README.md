@@ -1,70 +1,220 @@
-# Getting Started with Create React App
+# Prowider – Lead Generation & Automatic Distribution System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Prowider is a full-stack web application designed to manage customer service enquiries and automatically distribute leads among service providers based on predefined allocation rules, provider availability, and monthly quotas.
 
-## Available Scripts
+## Live Demo
 
-In the project directory, you can run:
+**Frontend:** https://prowider-dashboard.netlify.app
 
-### `npm start`
+**Backend API:** https://prowider-backend-ntuu.onrender.com
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## GitHub Repositories
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Frontend:** https://github.com/Aniket-5678/prowider-frontend
+- **Backend:** https://github.com/Aniket-5678/prowider-backend
 
-### `npm test`
+## Features
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Customer service request submission.
+- Automatic lead distribution among three eligible providers.
+- Service-specific provider allocation rules.
+- Fair rotation-based provider selection.
+- Monthly provider quota management.
+- Provider and service management.
+- Interactive admin dashboard.
+- Real-time dashboard updates using Socket.IO.
+- Notification management.
+- Razorpay payment integration.
+- Monthly subscription management.
+- Payment history and tracking.
+- Duplicate enquiry prevention.
+- Pending allocation handling.
 
-### `npm run build`
+## Technology Stack
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Frontend
+- React.js
+- React Router DOM
+- Tailwind CSS
+- Axios
+- Socket.IO Client
+- Lucide React
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- Socket.IO
+- Razorpay
+- JWT
+- bcryptjs
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Project Structure
 
-### `npm run eject`
+```text
+BookmyPackers/
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.js
+│   │   └── index.css
+│   └── package.json
+│
+└── backend/
+    ├── config/
+    ├── controllers/
+    ├── middleware/
+    ├── models/
+    ├── routes/
+    ├── services/
+    ├── index.js
+    ├── seed.js
+    └── package.json
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Frontend Pages
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- Dashboard – Overview of leads, providers, and statistics.
+- Leads – View and manage customer enquiries.
+- Providers – Manage service providers and quotas.
+- Services – Manage available services.
+- Subscriptions – Manage provider subscriptions and payments.
+- Payments – View payment history.
+- Request a Service – Submit new customer enquiries.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Lead Allocation Logic
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Each allocated enquiry is assigned to exactly three eligible providers.
 
-## Learn More
+| Service | Mandatory Providers | Additional Providers |
+|---|---|---|
+| S1 – Packers and Movers | P1 | 2 from P2, P3, P4 |
+| S2 – Cleaning Services | P5 | 2 from P6, P7, P8 |
+| S3 – Painting Services | P1 and P4 | 1 from P2, P3, P5, P6, P7, P8 |
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Allocation Conditions
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Monthly provider quota: 10 leads.
+- Inactive providers are excluded.
+- Providers who reach their quota cannot receive additional leads.
+- Mandatory providers must be eligible.
+- Leads remain pending if mandatory allocation requirements cannot be fulfilled.
+- Optional assignments use a rotation mechanism.
+- MongoDB transactions are used for allocation operations.
 
-### Code Splitting
+## Installation & Setup
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Prerequisites
 
-### Analyzing the Bundle Size
+- Node.js and npm
+- MongoDB Atlas account
+- Razorpay Test Mode credentials
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### 1. Clone the Project
 
-### Making a Progressive Web App
+```bash
+git clone https://github.com/Aniket-5678/prowider-frontend.git
+git clone https://github.com/Aniket-5678/prowider-backend.git
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### 2. Frontend Setup
 
-### Advanced Configuration
+```bash
+cd prowider-frontend
+npm install
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Frontend runs at:
 
-### Deployment
+`http://localhost:3000`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### 3. Backend Setup
 
-### `npm run build` fails to minify
+Open another terminal:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+cd prowider-backend
+npm install
+```
+
+Create a `.env` file inside the backend folder:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_jwt_secret
+
+RAZORPAY_KEY_ID=your_razorpay_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_key_secret
+RAZORPAY_WEBHOOK_SECRET=your_webhook_secret
+```
+
+### 4. Seed Initial Data
+
+```bash
+npm run seed
+```
+
+This creates the initial services and providers required by the application.
+
+### 5. Start Backend Server
+
+```bash
+npm run dev
+```
+
+Backend runs at:
+
+`http://localhost:5000`
+
+## API Base URL
+
+Local:
+
+`http://localhost:5000/api`
+
+Production:
+
+`https://prowider-backend-ntuu.onrender.com/api`
+
+## Payment Integration
+
+Prowider integrates Razorpay for payment order creation and payment signature verification.
+
+The application maintains custom subscription records with a 30-day validity period.
+
+**Note:** Razorpay webhook processing is not implemented in the current version.
+
+## Deployment
+
+| Component | Platform |
+|---|---|
+| Frontend | Netlify |
+| Backend | Render |
+| Database | MongoDB Atlas |
+| Payment Gateway | Razorpay |
+
+## Security
+
+- Environment variables are used for sensitive configuration.
+- Never upload `.env` files or secret credentials to GitHub.
+- Razorpay secret keys must remain on the backend.
+- Use secure credentials in production.
+
+## Developer
+
+**Aniket Singh**
+
+- Portfolio: https://aniket-singhportfolio.netlify.app
+- GitHub: https://github.com/Aniket-5678
+- LinkedIn: https://linkedin.com/in/aniket-singh-b209792b8
+
+---
+
+**Prowider – Smart Lead Generation & Automatic Distribution System.**
